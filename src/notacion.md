@@ -47,7 +47,7 @@ y así para las demás. Por ejemplo, \\(z\_{0.025} = Q\_Z(0.975) \approx 1.96\\)
 
 ## Estructura de enunciados
 
-- **Definición**, **Teorema**, **Proposición**, **Lema** y **Corolario** se numeran por sección; los resultados se acompañan de su demostración salvo indicación expresa.
+- **Definición**, **Teorema**, **Proposición**, **Lema** y **Corolario** se numeran de forma consecutiva dentro de cada unidad; los resultados se acompañan de su demostración salvo indicación expresa.
 - **Ejemplo** desarrolla un cálculo completo con su interpretación.
 - **Laboratorio Python** reúne código ejecutable (NumPy, SciPy, statsmodels) para simular, calcular y verificar.
 - El cierre de una demostración se marca con \\(\blacksquare\\).
