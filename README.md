@@ -19,7 +19,7 @@ Disponible para lectura en línea en:
 - **Unidad 5.** Pruebas de hipótesis: Neyman-Pearson y razón de verosimilitudes (11 h).
 - **Unidad 6.** Pruebas ji cuadrada y no paramétricas (8 h).
 - **Unidad 7.** Modelo lineal simple e introducción al análisis de varianza (8 h).
-- **Apéndices.** Resultados de Probabilidad, tabla sinóptica, guía de Python, banco de reactivos PALMAT 2024 y bibliografía comentada.
+- **Apéndices.** Resultados de Probabilidad, tabla sinóptica, guía de Python, banco de reactivos PALMAT 2024, dos apéndices formales (densidades t y F por jacobianos; independencia de la media y la varianza muestrales por cambio de variables) y bibliografía comentada.
 
 ## Cómo compilar el libro localmente
 
