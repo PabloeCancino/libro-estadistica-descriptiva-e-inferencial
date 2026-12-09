@@ -1,6 +1,6 @@
 # 2.2 Muestras de poblaciones normales
 
-Cuando la población es normal, las distribuciones muestrales de \\(\overline{X}\\) y \\(S^2\\) se conocen exactamente para todo \\(n\\). De ellas se derivan casi todos los intervalos y pruebas clásicos de las Unidades 4 a 7. Las tres distribuciones de esta sección, ji cuadrada, \\(t\\) y \\(F\\), aparecen en el libro de *Probabilidad* (sección 3.5.6) con sus densidades; aquí se deducen.
+Cuando la población es normal, las distribuciones muestrales de \\(\overline{X}\\) y \\(S^2\\) se conocen exactamente para todo \\(n\\). De ellas se derivan casi todos los intervalos y pruebas clásicos de las Unidades 4 a 7. Las tres distribuciones de esta sección, ji cuadrada, \\(t\\) y \\(F\\), aparecen en el libro de *Probabilidad* (sección 3.5.6) con sus densidades; aquí se deducen con herramientas de una variable. El apéndice E presenta la deducción clásica con el método del jacobiano.
 
 ---
 
@@ -131,7 +131,7 @@ M\_{\mathbf{Y}}(\mathbf{t}) = \mathbb{E}\big[e^{\mathbf{t}^\top A \mathbf{Z}}\bi
 
 porque una matriz ortogonal conserva la norma. Por el teorema 2.3, \\(\mathbf{Y}\\) tiene la misma distribución conjunta que \\(\mathbf{Z}\\). \\(\blacksquare\\)
 
-*Demostración del teorema 2.14.* Sea \\(Z\_i = (X\_i - \mu)/\sigma\\), de modo que los \\(Z\_i\\) son iid \\(\mathcal{N}(0,1)\\), \\(\overline{X} = \mu + \sigma\overline{Z}\\) y \\((n-1)S^2 = \sigma^2 \sum\_i (Z\_i - \overline{Z})^2\\).
+*Demostración del teorema 2.14.* (El apéndice F da otras dos demostraciones, por cambio de variables en \\(n\\) dimensiones, que no usan el teorema 2.3.) Sea \\(Z\_i = (X\_i - \mu)/\sigma\\), de modo que los \\(Z\_i\\) son iid \\(\mathcal{N}(0,1)\\), \\(\overline{X} = \mu + \sigma\overline{Z}\\) y \\((n-1)S^2 = \sigma^2 \sum\_i (Z\_i - \overline{Z})^2\\).
 
 Sea \\(\mathbf{a}\_1 = (1/\sqrt{n}, \dots, 1/\sqrt{n})\\), que es un vector unitario. Por el proceso de Gram-Schmidt se completa a una base ortonormal \\(\mathbf{a}\_1, \dots, \mathbf{a}\_n\\) de \\(\mathbb{R}^n\\), y sea \\(A\\) la matriz cuyos renglones son esos vectores; \\(A\\) es ortogonal. Por el lema, \\(\mathbf{Y} = A\mathbf{Z}\\) tiene componentes iid \\(\mathcal{N}(0,1)\\). Además:
 

@@ -77,4 +77,6 @@
 - [B. Tabla sinóptica de distribuciones y procedimientos](apendices/b-tabla-distribuciones-muestrales.md)
 - [C. Guía mínima de Python para estadística (NumPy, SciPy, statsmodels)](apendices/c-guia-python.md)
 - [D. Banco de reactivos institucionales resueltos (PALMAT 2024)](apendices/d-banco-reactivos-palmat.md)
-- [E. Bibliografía comentada](apendices/bibliografia.md)
+- [E. Densidades t y F por el método del jacobiano](apendices/e-jacobiano-t-f.md)
+- [F. Independencia de la media y la varianza muestrales: demostraciones por cambio de variables](apendices/f-independencia-media-varianza.md)
+- [G. Bibliografía comentada](apendices/bibliografia.md)

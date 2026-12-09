@@ -48,7 +48,7 @@ La exponencial es el caso \\(\mathrm{Gamma}(1, \lambda)\\). Como en *Probabilida
 
 **Teorema 2.3 (Unicidad multivariada).** Si \\(M\_{\mathbf{X}}\\) y \\(M\_{\mathbf{Y}}\\) son finitas y coinciden en un entorno del origen de \\(\mathbb{R}^n\\), entonces \\(\mathbf{X}\\) y \\(\mathbf{Y}\\) tienen la misma distribución conjunta. En particular, si \\(M\_{\mathbf{X}}(\mathbf{t}) = \prod\_{i=1}^n M\_{X\_i}(t\_i)\\) en un entorno del origen, las variables \\(X\_1, \dots, X\_n\\) son independientes.
 
-La segunda afirmación se sigue de la primera: el producto \\(\prod\_i M\_{X\_i}(t\_i)\\) es la generadora conjunta de un vector con las mismas marginales y componentes independientes.
+La segunda afirmación se sigue de la primera: el producto \\(\prod\_i M\_{X\_i}(t\_i)\\) es la generadora conjunta de un vector con las mismas marginales y componentes independientes. El apéndice F explica el origen de este teorema y ofrece demostraciones del resultado principal de la sección 2.2 que prescinden de él.
 
 **Teoremas límite.** Si \\(X\_1, X\_2, \dots\\) son iid con media \\(\mu\\) y varianza \\(\sigma^2 < \infty\\):
 

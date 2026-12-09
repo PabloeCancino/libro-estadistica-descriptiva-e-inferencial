@@ -1,3 +1,3 @@
-# E. Bibliografía comentada
+# G. Bibliografía comentada
 
 > *Sección pendiente de redacción.*
