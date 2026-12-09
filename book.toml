@@ -1,0 +1,29 @@
+[book]
+title = "Estadística Descriptiva e Inferencial"
+authors = ["Pablo Eduardo Cancino Marentes"]
+description = "Texto y laboratorio de Estadística Matemática para la Licenciatura en Matemáticas, basado en el programa de la UA Estadística Descriptiva e Inferencial (PALMAT CBIMAT-244, Plan 2024, actualización 2026) de la Universidad Autónoma de Nayarit."
+language = "es"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+mathjax-support = true
+git-repository-url = "https://github.com/PabloeCancino/libro-estadistica-descriptiva-e-inferencial"
+site-url = "/libro-estadistica-descriptiva-e-inferencial/"
+
+[output.html.search]
+enable = true
+limit-results = 20
+use-boolean-and = true
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.print]
+enable = true
