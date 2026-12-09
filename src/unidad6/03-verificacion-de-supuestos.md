@@ -22,7 +22,7 @@ La utilidad del gráfico descansa en que no hace falta conocer los parámetros d
 
 *Demostración.* \\(F\_X(x) = F\_0\big((x - \mu)/\sigma\big)\\), de modo que \\(F\_X(x) \ge p\\) si y solo si \\((x-\mu)/\sigma \ge Q\_0(p)\\), es decir, \\(x \ge \mu + \sigma Q\_0(p)\\). El ínfimo de esos \\(x\\) es \\(\mu + \sigma Q\_0(p)\\). \\(\blacksquare\\)
 
-En consecuencia, si los datos provienen de alguna distribución normal, el gráfico QQ contra \\(\mathrm{N}(0,1)\\) se acerca a una recta de ordenada al origen \\(\mu\\) y pendiente \\(\sigma\\), cualesquiera que sean estos valores. Las desviaciones sistemáticas de la recta tienen una lectura característica:
+En consecuencia, si los datos provienen de alguna distribución normal, el gráfico QQ contra \\(\mathcal{N}(0,1)\\) se acerca a una recta de ordenada al origen \\(\mu\\) y pendiente \\(\sigma\\), cualesquiera que sean estos valores. Las desviaciones sistemáticas de la recta tienen una lectura característica:
 
 | Forma del gráfico | Interpretación |
 |---|---|
@@ -37,7 +37,7 @@ Con muestras pequeñas, incluso datos normales producen gráficos con cierta ond
 
 ### La prueba de Shapiro-Wilk
 
-El gráfico QQ sugiere medir qué tan bien se ajusta una recta a los puntos. Sean \\(m\_k = \mathbb{E}[Z\_{(k)}]\\) los valores esperados de los estadísticos de orden de una muestra \\(\mathrm{N}(0,1)\\) de tamaño \\(n\\), y \\(V\\) su matriz de covarianzas.
+El gráfico QQ sugiere medir qué tan bien se ajusta una recta a los puntos. Sean \\(m\_k = \mathbb{E}[Z\_{(k)}]\\) los valores esperados de los estadísticos de orden de una muestra \\(\mathcal{N}(0,1)\\) de tamaño \\(n\\), y \\(V\\) su matriz de covarianzas.
 
 **Definición 6.14.** El **estadístico de Shapiro-Wilk** es
 
