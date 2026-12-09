@@ -21,7 +21,7 @@ Este libro continúa el de *Probabilidad* (CBIMAT-234) y conserva su notación: 
 
 ## Convención de cuantiles
 
-> **Propuesta en consulta con el autor.** Esta sección fija la convención para todo el libro y la relaciona con los libros de Probabilidad (234) y Diseño de Experimentos (264).
+Esta convención rige en todo el libro y es compatible con los libros de Probabilidad (234) y Diseño de Experimentos (264).
 
 **Cuantil (cola inferior).** Para \\(p \in (0,1)\\), el cuantil de orden \\(p\\) de una variable \\(X\\) es
 
