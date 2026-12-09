@@ -73,13 +73,13 @@ porque la suma central vale cero. Luego \\(S(c) \ge S(\bar{x})\\), con igualdad 
 D'(c) = \\#\\{i : x\_i < c\\} - \\#\\{i : x\_i > c\\}.
 \\]
 
-Para \\(c\\) menor que la mediana, hay más datos a la derecha que a la izquierda y \\(D'(c) < 0\\); para \\(c\\) mayor, \\(D'(c) > 0\\). Si \\(n = 2m + 1\\), la derivada cambia de signo en \\(x\_{(m+1)} = \tilde{x}\\), que es el mínimo. Si \\(n = 2m\\), en el intervalo abierto \\((x\_{(m)}, x\_{(m+1)})\\) hay \\(m\\) datos a cada lado, \\(D' = 0\\), y \\(D\\) es constante en \\([x\_{(m)}, x\_{(m+1)}]\\). \\(\blacksquare\\)
+Si \\(n = 2m + 1\\): para \\(c < x\_{(m+1)}\\) hay a lo más \\(m\\) datos a la izquierda y al menos \\(m + 1\\) a la derecha, de modo que \\(D'(c) < 0\\); simétricamente, \\(D'(c) > 0\\) para \\(c > x\_{(m+1)}\\). El mínimo está en \\(x\_{(m+1)} = \tilde{x}\\). Si \\(n = 2m\\): \\(D'(c) < 0\\) para \\(c < x\_{(m)}\\) y \\(D'(c) > 0\\) para \\(c > x\_{(m+1)}\\), mientras que en el intervalo abierto \\((x\_{(m)}, x\_{(m+1)})\\) hay \\(m\\) datos a cada lado y \\(D'(c) = 0\\). Así, \\(D\\) es constante en \\([x\_{(m)}, x\_{(m+1)}]\\), que contiene a \\(\tilde{x}\\), y ese intervalo es el conjunto de mínimos. \\(\blacksquare\\)
 
 La caracterización explica la diferencia práctica entre ambas medidas. La media penaliza las desviaciones al cuadrado y por eso un solo valor extremo la desplaza mucho; la mediana es **resistente**: se puede alterar arbitrariamente casi la mitad de los datos sin que se mueva más allá del rango de los restantes. En distribuciones asimétricas a la derecha (ingresos, tiempos de espera) suele ocurrir \\(\tilde{x} < \bar{x}\\).
 
 ### Medidas de dispersión
 
-**Definición 1.15.** La **varianza muestral** y la **desviación estándar muestral** son
+**Definición 1.15.** Sea \\(n \ge 2\\). La **varianza muestral** y la **desviación estándar muestral** son
 
 \\[
 s^2 = \frac{1}{n-1}\sum\_{i=1}^n (x\_i - \bar{x})^2, \qquad s = \sqrt{s^2}.
@@ -97,7 +97,7 @@ La fórmula es la versión muestral de \\(\mathrm{Var}(X) = \mathbb{E}[X^2] - (\
 
 La desviación estándar se interpreta mediante una versión empírica de la desigualdad de Chebyshev.
 
-**Proposición 1.17 (Chebyshev para datos).** Para todo \\(k > 0\\), la proporción de datos con \\(|x\_i - \bar{x}| \ge k s\\) es a lo más \\(\dfrac{n-1}{n k^2} < \dfrac{1}{k^2}\\).
+**Proposición 1.17 (Chebyshev para datos).** Supóngase \\(s > 0\\), es decir, que no todos los datos son iguales. Para todo \\(k > 0\\), la proporción de datos con \\(|x\_i - \bar{x}| \ge k s\\) es a lo más \\(\dfrac{n-1}{n k^2} < \dfrac{1}{k^2}\\).
 
 *Demostración.* Sea \\(m = \\#\\{i : |x\_i - \bar{x}| \ge ks\\}\\). Entonces
 
@@ -105,13 +105,15 @@ La desviación estándar se interpreta mediante una versión empírica de la des
 (n-1)s^2 = \sum\_{i=1}^n (x\_i - \bar{x})^2 \ge \sum\_{i : |x\_i - \bar{x}| \ge ks} (x\_i - \bar{x})^2 \ge m k^2 s^2 .
 \\]
 
-Si \\(s > 0\\), se sigue \\(m/n \le (n-1)/(nk^2)\\). Si \\(s = 0\\) todos los datos son iguales y no hay nada que probar. \\(\blacksquare\\)
+Dividiendo entre \\(nk^2s^2 > 0\\) se obtiene \\(m/n \le (n-1)/(nk^2)\\). \\(\blacksquare\\)
 
-Así, cualquier conjunto de datos tiene al menos el 75 % de sus valores a menos de dos desviaciones estándar de la media. Para datos con forma aproximadamente normal la proporción es mucho mayor, cerca del 95 %.
+La hipótesis \\(s > 0\\) es necesaria: si todos los datos son iguales, todos cumplen \\(|x\_i - \bar{x}| \ge k \cdot 0\\) y la proporción es 1.
+
+Así, cualquier conjunto de datos no constante tiene al menos el 75 % de sus valores a menos de dos desviaciones estándar de la media. Para datos con forma aproximadamente normal la proporción es mucho mayor, cerca del 95 %.
 
 ### Medidas de forma
 
-**Definición 1.18 (Momentos muestrales).** El **momento muestral centrado de orden \\(r\\)** es \\(m\_r = \frac{1}{n}\sum\_{i=1}^n (x\_i - \bar{x})^r\\). El **coeficiente de asimetría** y el **coeficiente de curtosis (en exceso)** son
+**Definición 1.18 (Momentos muestrales).** Supóngase que no todos los datos son iguales, de modo que \\(m\_2 > 0\\). El **momento muestral centrado de orden \\(r\\)** es \\(m\_r = \frac{1}{n}\sum\_{i=1}^n (x\_i - \bar{x})^r\\). El **coeficiente de asimetría** y el **coeficiente de curtosis (en exceso)** son
 
 \\[
 g\_1 = \frac{m\_3}{m\_2^{3/2}}, \qquad g\_2 = \frac{m\_4}{m\_2^2} - 3.
@@ -184,7 +186,7 @@ Cuando \\(b < 0\\) el orden se invierte y los cuartiles se intercambian; con la 
 
 Las medidas de posición siguen a la transformación completa; las de dispersión solo sienten el factor de escala; las de forma no cambian, salvo el signo de la asimetría si la escala se invierte.
 
-**Definición 1.25 (Puntaje z).** El **puntaje z** (o valor estandarizado) del dato \\(x\_i\\) es
+**Definición 1.25 (Puntaje z).** Si \\(s > 0\\), el **puntaje z** (o valor estandarizado) del dato \\(x\_i\\) es
 
 \\[
 z\_i = \frac{x\_i - \bar{x}}{s}.

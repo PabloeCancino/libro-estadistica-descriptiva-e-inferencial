@@ -84,6 +84,8 @@ for metodo in ["inverted_cdf", "linear"]:
     atipicos = calif[(calif < cercas[0]) | (calif > cercas[1])]
     print(f"{metodo:13s} Q1={q1:5.2f} Q3={q3:5.2f} cercas=({cercas[0]:.2f}, {cercas[1]:.2f}) atípicos={atipicos}")
 
+# Matplotlib calcula los cuartiles con el método "linear": el diagrama
+# corresponde al segundo renglón impreso, no a la definición 1.20.
 plt.boxplot(calif, orientation="horizontal")
 plt.show()
 ```

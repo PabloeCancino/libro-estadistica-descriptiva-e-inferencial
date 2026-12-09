@@ -56,7 +56,7 @@ El ejemplo 1.8 es observacional: los médicos eligieron el tratamiento según el
 
 La aleatorización es el principio que justifica la inferencia causal, y su efecto puede demostrarse.
 
-**Proposición 1.35 (La aleatorización equilibra las covariables en promedio).** Sean \\(c\_1, \dots, c\_N\\) los valores de una covariable cualquiera (medida o no) en \\(N\\) unidades experimentales. Se asigna el tratamiento a una m.a.s. sin reemplazo de \\(n\\) unidades y el control a las \\(N - n\\) restantes. Sean \\(\bar{c}\_T\\) y \\(\bar{c}\_C\\) los promedios de la covariable en cada grupo. Entonces \\(\mathbb{E}[\bar{c}\_T - \bar{c}\_C] = 0\\).
+**Proposición 1.35 (La aleatorización equilibra las covariables en promedio).** Sean \\(c\_1, \dots, c\_N\\) los valores de una covariable cualquiera (medida o no) en \\(N\\) unidades experimentales. Se asigna el tratamiento a una m.a.s. sin reemplazo de \\(n\\) unidades, con \\(0 < n < N\\), y el control a las \\(N - n\\) restantes. Sean \\(\bar{c}\_T\\) y \\(\bar{c}\_C\\) los promedios de la covariable en cada grupo. Entonces \\(\mathbb{E}[\bar{c}\_T - \bar{c}\_C] = 0\\).
 
 *Demostración.* Sea \\(I\_u\\) la indicadora de que la unidad \\(u\\) recibe el tratamiento. Por la proposición 1.33, \\(\mathbb{E}[I\_u] = n/N\\). Entonces
 

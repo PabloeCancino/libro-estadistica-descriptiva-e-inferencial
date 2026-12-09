@@ -8,7 +8,7 @@ Los ejercicios marcados con (D) piden una demostración; los marcados con (C) re
 
 2. (D) Sea \\(P\_n\\) la distribución empírica de la proposición 1.4. Demuestre que, para cualesquiera \\(A, B \subseteq \mathcal{X}\\), \\(P\_n(A \cup B) = P\_n(A) + P\_n(B) - P\_n(A \cap B)\\), usando solo el conteo de observaciones.
 
-3. En una tabla de contingencia \\(2 \times 2\\) con frecuencias \\(n\_{11}, n\_{12}, n\_{21}, n\_{22}\\), demuestre (D) que las distribuciones condicionales de \\(Y\\) dado \\(X\\) coinciden si y solo si \\(n\_{11} n\_{22} = n\_{12} n\_{21}\\). Concluya que la **razón de momios** \\(\dfrac{n\_{11} n\_{22}}{n\_{12} n\_{21}}\\) vale 1 exactamente en el caso de independencia empírica.
+3. En una tabla de contingencia \\(2 \times 2\\) con frecuencias \\(n\_{11}, n\_{12}, n\_{21}, n\_{22}\\), todas positivas, demuestre (D) que las distribuciones condicionales de \\(Y\\) dado \\(X\\) coinciden si y solo si \\(n\_{11} n\_{22} = n\_{12} n\_{21}\\). Concluya que la **razón de momios** \\(\dfrac{n\_{11} n\_{22}}{n\_{12} n\_{21}}\\) vale 1 exactamente en el caso de independencia empírica.
 
 4. Construya una tabla con dos departamentos y dos grupos de aspirantes en la que cada departamento admita a una proporción mayor de mujeres que de hombres, pero en el total se admita a una proporción mayor de hombres. Explique qué condición de la proposición 1.9 se viola.
 
@@ -30,7 +30,7 @@ Los ejercicios marcados con (D) piden una demostración; los marcados con (C) re
 
 9. Sean los datos \\(0, 1, 5, 6, 7, 8, 9, 30\\) y sea \\(y\_i = -x\_i\\). Con la definición 1.20, calcule el RIC de \\(x\\) y el de \\(y\\), y verifique que son distintos. (C) Repita el cálculo con `np.quantile(..., method="linear")` y explique por qué ahí sí coinciden.
 
-10. (D) Use la proposición 1.17 para probar que, en cualquier conjunto de datos, a lo más uno de cada nueve valores está a tres o más desviaciones estándar de la media. Compare con la proporción correspondiente en una distribución normal.
+10. (D) Use la proposición 1.17 para probar que, en cualquier conjunto de datos no constante, a lo más uno de cada nueve valores está a tres o más desviaciones estándar de la media. Compare con la proporción correspondiente en una distribución normal.
 
 11. Un grupo de 30 estudiantes tiene media 7.2 y desviación estándar 1.1 en una escala de 0 a 10. El profesor decide reescalar las calificaciones a la escala de 0 a 100 y sumar 5 puntos a todos. Calcule la nueva media, la nueva desviación estándar, la nueva asimetría y el nuevo RIC en términos de los anteriores.
 
