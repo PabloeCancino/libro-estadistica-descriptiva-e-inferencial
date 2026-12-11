@@ -16,6 +16,13 @@ La probabilidad \\(\mathbb{P}\_\theta(L \le \theta \le U)\\) es la **probabilida
 
 **Interpretación.** La probabilidad de la definición se refiere al intervalo **aleatorio**, antes de observar los datos: si el procedimiento se repitiera con muchas muestras independientes, una proporción de al menos \\(1-\alpha\\) de los intervalos obtenidos contendría a \\(\theta\\). Una vez calculado, el intervalo \\([l, u]\\) contiene o no contiene a \\(\theta\\), y no tiene sentido decir que lo contiene «con probabilidad 0.95», porque \\(\theta\\) es una constante. La confianza es una propiedad del método, no de un intervalo particular. El laboratorio ilustra esta lectura simulando cien intervalos.
 
+La Figura 4.1 reproduce esa simulación. Siete de los cien intervalos no contienen a \\(\mu = 50\\), cerca de los cinco que se esperan, y nada en un intervalo particular indica si es de los que fallan.
+
+<figure class="figura">
+<img src="../img/unidad4/cobertura-intervalos.svg" alt="Cien segmentos horizontales apilados, uno por muestra, con una línea vertical discontinua en mu = 50. Noventa y tres segmentos azules cruzan la línea; siete segmentos naranjas, los de las muestras 6, 19, 21, 26, 68, 76 y 88, quedan completamente a un lado." width="520">
+<figcaption><strong>Figura 4.1.</strong> Intervalos \(t\) de 95 % para \(\mu\) calculados con cien muestras de tamaño 15 de \(\mathcal{N}(50, 10^2)\), las mismas de la práctica 4.1 (semilla 244). En naranja, los que no contienen a \(\mu\). Generada con <code>graficas/u4_intervalos.py</code>.</figcaption>
+</figure>
+
 ### Cantidades pivotales
 
 La manera más general de construir intervalos exactos parte de una función de los datos y del parámetro cuya distribución no depende del parámetro.

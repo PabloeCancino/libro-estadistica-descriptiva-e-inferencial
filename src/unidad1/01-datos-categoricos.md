@@ -124,6 +124,13 @@ f\_{j\cdot} \cdot f\_{l \mid j} = f\_{jl},
 
 la frecuencia relativa conjunta. Por la proposición 1.7, si \\(X\\) y \\(Y\\) son empíricamente independientes, las divisiones horizontales quedan alineadas de una franja a otra; los desplazamientos visibles señalan asociación.
 
+La Figura 1.1 aplica la construcción a los datos del ejemplo 1.8. En el mosaico de la tabla agregada, la franja de éxito es un poco más alta en el tratamiento B, que con estos totales parece el mejor. El panel derecho separa los casos por tamaño del cálculo, y la comparación se invierte en cada grupo: es la paradoja de Simpson vista en una sola imagen.
+
+<figure class="figura">
+<img src="../img/unidad1/mosaico-simpson.svg" alt="Izquierda: mosaico con dos franjas del mismo ancho, una por tratamiento, divididas en éxito y fracaso; A tiene 273 éxitos (78.0 %) y 77 fracasos, B tiene 289 éxitos (82.6 %) y 61 fracasos. Derecha: porcentaje de éxito por tratamiento. Con cálculo pequeño, A 93.1 y B 86.7; con cálculo grande, A 73.0 y B 68.8; en el total, A 78.0 y B 82.6." width="760">
+<figcaption><strong>Figura 1.1.</strong> Datos de Charig et al. (1986). Izquierda: gráfica de mosaico de la tabla agregada; el área de cada rectángulo es la frecuencia relativa conjunta. Derecha: porcentaje de éxito de cada tratamiento por tamaño del cálculo y en total. Generada con <code>graficas/u1_mosaico_simpson.py</code>.</figcaption>
+</figure>
+
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt

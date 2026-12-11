@@ -102,6 +102,13 @@ La media general es \\(75.33\\). La tabla es:
 
 Con \\(F\_{0.05,2,12} = 3.89\\), se rechaza \\(H\_0\\); el valor p es \\(4.8 \times 10^{-5}\\). La estimación de \\(\sigma\\) es \\(\sqrt{6.73} = 2.59\\).
 
+La Figura 7.3 muestra los datos del ejemplo. Las medias de los métodos se separan de la media general mucho más de lo que se dispersan los grupos alrededor de su propia media, y ese contraste es el que mide \\(F = 25.44\\). Para el grupo de 85 puntos del método B, la desviación respecto de la media general se parte en un tramo entre métodos y otro dentro del método.
+
+<figure class="figura">
+<img src="../img/unidad7/anova-metodos.svg" alt="Promedios de los quince grupos por método, con un segmento en la media de cada método: A 73.8, B 81.8 y C 70.4, y una línea discontinua en la media general 75.33. Para el grupo de 85 del método B, una flecha larga va de la media general a la media de B (entre métodos) y otra corta de la media de B a 85 (dentro)." width="600">
+<figcaption><strong>Figura 7.3.</strong> Datos del ejemplo 7.19 con las medias de cada método y la media general. Las flechas descomponen la desviación de una observación. Generada con <code>graficas/u7_anova.py</code>.</figcaption>
+</figure>
+
 ### Relación con la prueba t y pasos posteriores
 
 Con \\(k = 2\\) grupos, \\(F = T^2\\), donde \\(T\\) es el estadístico de la prueba \\(t\\) combinada, y las dos pruebas bilaterales son la misma (ejercicio 14). En este sentido, el ANOVA generaliza la prueba \\(t\\) con varianzas iguales, y hereda su supuesto: la prueba \\(F\\) es razonablemente robusta a la falta de normalidad, sobre todo con grupos de igual tamaño, pero es sensible a varianzas distintas cuando los tamaños de los grupos también lo son.

@@ -47,6 +47,13 @@ Para poblaciones normales, el cociente del inciso (2) tiene distribución \\(t\_
 
 con una constante \\(C < 0.48\\). Para poblaciones simétricas la aproximación suele ser buena con \\(n \approx 15\\); para poblaciones muy asimétricas, como la exponencial del ejemplo 2.6, puede requerir \\(n\\) de varias decenas, y más aún en las colas. La regla escolar de «\\(n \ge 30\\)» no tiene fundamento general.
 
+La Figura 2.2 lo muestra con la población exponencial de media 4 del ejemplo 2.6. Con \\(n = 5\\) el histograma de las medias simuladas todavía está cargado hacia la izquierda de la curva normal; con \\(n = 30\\) la aproximación es buena en el centro, aunque la cola derecha sigue un poco más larga que la normal.
+
+<figure class="figura">
+<img src="../img/unidad2/tcl-exponencial.svg" alt="Tres histogramas de medias muestrales simuladas con la curva normal del teorema central del límite encima. Con n = 1 el histograma tiene la forma decreciente de la exponencial y la curva normal no se le parece. Con n = 5 el histograma es asimétrico, con el pico a la izquierda del de la curva. Con n = 30 el histograma casi coincide con la curva normal centrada en 4." width="780">
+<figcaption><strong>Figura 2.2.</strong> Distribución de \(\overline{X}_n\) para muestras de una exponencial de media 4, con 10 000 muestras simuladas (semilla 244) para cada \(n\). La curva es la aproximación \(\mathcal{N}(4, 16/n)\). Generada con <code>graficas/u2_tcl.py</code>.</figcaption>
+</figure>
+
 ---
 
 ## 2.4.2 Método delta

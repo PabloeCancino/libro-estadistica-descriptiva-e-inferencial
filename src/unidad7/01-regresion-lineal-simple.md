@@ -67,6 +67,13 @@ Para cada \\(\sigma^2\\), se maximiza minimizando \\(Q\\), lo que da los estimad
 
 Se tiene \\(\bar{x} = 6\\), \\(\bar{y} = 72.9\\), \\(S\_{xx} = 60\\), \\(S\_{xy} = 227\\) y \\(S\_{yy} = 890.9\\). Entonces \\(\hat{\beta}\_1 = 227/60 = 3.783\\) y \\(\hat{\beta}\_0 = 72.9 - 3.783 \cdot 6 = 50.2\\). Cada hora semanal adicional de estudio se asocia con un aumento estimado de 3.8 puntos en la calificación media. Como los datos son observacionales (sección 1.4.2), la asociación no autoriza una conclusión causal.
 
+La Figura 7.1 muestra la recta ajustada y los residuos \\(e\_i = y\_i - \hat{y}\_i\\) como segmentos verticales; la recta de mínimos cuadrados es la que hace mínima la suma de sus cuadrados. El residuo mayor, \\(-4.90\\), es el del estudiante con 6 horas y calificación 68.
+
+<figure class="figura">
+<img src="../img/unidad7/recta-residuos.svg" alt="Diagrama de dispersión de las diez parejas de horas de estudio y calificación con la recta y gorro = 50.2 + 3.783 x. Cada punto se une a la recta con un segmento vertical. El segmento más largo es el del punto (6, 68), con residuo −4.90; en x = 6 hay también un punto en 75, arriba de la recta." width="600">
+<figcaption><strong>Figura 7.1.</strong> Recta de mínimos cuadrados del ejemplo 7.4 con los residuos como segmentos verticales. Generada con <code>graficas/u7_regresion.py</code>.</figcaption>
+</figure>
+
 ## 7.1.2 Teorema de Gauss-Markov
 
 Los estimadores de mínimos cuadrados son **lineales** en las respuestas. Con \\(c\_i = (x\_i - \bar{x})/S\_{xx}\\), y usando \\(\sum\_i (x\_i - \bar{x}) = 0\\),
@@ -216,3 +223,11 @@ Las gráficas de diagnóstico usuales son:
 | Gráfico QQ normal de los residuos estandarizados | colas pesadas o asimetría (sección 6.3.1) |
 
 Si el modelo es adecuado, la primera gráfica es una banda horizontal sin estructura alrededor del cero. Cuando aparece curvatura, puede convenir transformar alguna de las variables (por ejemplo, con logaritmos) o agregar un término cuadrático, lo que conduce a la regresión múltiple. Cuando aparece un embudo, la transformación logarítmica de la respuesta suele estabilizar la varianza.
+
+
+La Figura 7.2 es la gráfica de residuos del ejemplo 7.4. No muestra curvatura ni forma de embudo. El residuo estandarizado del estudiante con 6 horas y 68 puntos, \\(-2.58\\), es el único fuera de \\(\pm 2\\) y no llega a 3.
+
+<figure class="figura">
+<img src="../img/unidad7/residuos-ajustados.svg" alt="Residuos estandarizados de las diez observaciones contra los valores ajustados, entre 58 y 88. Nueve puntos quedan entre −0.3 y 1.1 sin patrón; uno, con valor ajustado 72.9, está en −2.58, por debajo de la línea discontinua en −2." width="600">
+<figcaption><strong>Figura 7.2.</strong> Residuos estandarizados contra valores ajustados en el ejemplo 7.4, con líneas en \(\pm 2\). Generada con <code>graficas/u7_regresion.py</code>.</figcaption>
+</figure>

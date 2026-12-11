@@ -49,6 +49,13 @@ Como \\(\overline{X} \sim \mathcal{N}(\mu, \sigma^2/n)\\), la función de potenc
 
 Es creciente en \\(\mu\\), de modo que el tamaño es \\(\pi(\mu\_0) = 1 - \Phi(c)\\). Para nivel \\(\alpha\\) se toma \\(c = z\_\alpha\\). La potencia aumenta con la distancia \\(\mu - \mu\_0\\), con \\(n\\) y con \\(\alpha\\), y disminuye con \\(\sigma\\). Por ejemplo, con \\(\alpha = 0.05\\), \\(\sigma = 10\\), \\(n = 25\\) y una alternativa \\(\mu = \mu\_0 + 5\\), la potencia es \\(1 - \Phi(1.645 - 2.5) = \Phi(0.855) \approx 0.80\\).
 
+La Figura 5.1 dibuja el ejemplo con \\(\sigma/\sqrt{n} = 2\\). A la izquierda, el valor crítico \\(1.645 \cdot 2 = 3.29\\) para \\(\overline{X} - \mu\_0\\) deja un área \\(\alpha = 0.05\\) bajo la densidad de \\(H\_0\\) y un área \\(\beta \approx 0.196\\) bajo la de la alternativa. A la derecha, la función de potencia vale \\(\alpha\\) en \\(\mu = \mu\_0\\) y 0.80 en \\(\mu = \mu\_0 + 5\\); con \\(n = 100\\) crece mucho más rápido.
+
+<figure class="figura">
+<img src="../img/unidad5/errores-potencia.svg" alt="Izquierda: dos densidades normales con desviación estándar 2, una centrada en 0 (bajo H0) y otra en 5 (bajo H1), y una línea vertical en el valor crítico 3.29. El área de la densidad de H0 a la derecha de la línea, α = 0.05, está sombreada en naranja; el área de la densidad de H1 a la izquierda, β = 0.196, en azul claro. Derecha: funciones de potencia crecientes para n = 25 y n = 100; ambas valen 0.05 en 0 y la de n = 25 vale 0.804 en 5." width="820">
+<figcaption><strong>Figura 5.1.</strong> Ejemplo 5.5 con \(\alpha = 0.05\), \(\sigma = 10\) y \(n = 25\). Izquierda: probabilidades de error tipo I y tipo II para la alternativa \(\mu = \mu_0 + 5\). Derecha: función de potencia para \(n = 25\) y \(n = 100\). Generada con <code>graficas/u5_errores_potencia.py</code>.</figcaption>
+</figure>
+
 ### El valor p
 
 Fijar \\(\alpha\\) de antemano y reportar solo «se rechaza» o «no se rechaza» desperdicia información: no distingue un resultado que apenas cruza el umbral de uno abrumador. El valor p resume la evidencia en un número.
