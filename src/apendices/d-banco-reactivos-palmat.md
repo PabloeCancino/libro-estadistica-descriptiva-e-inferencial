@@ -64,14 +64,14 @@ Sea \\(X\_1, \dots, X\_n\\) una muestra de una exponencial con densidad \\(f(x) 
 
 ### D.4 Reactivo EST-U4-01: Intervalo con varianza conocida
 
-Con \\(\bar{x} = 50\\), \\(\sigma = 8\\) y \\(n = 16\\), ¿cuál es el intervalo de confianza de 95 % para \\(\mu\\)?
+En una muestra de una población normal con \\(\sigma = 8\\) conocida se obtuvo \\(\bar{x} = 50\\) con \\(n = 16\\). ¿Cuál es el intervalo de confianza de 95 % para \\(\mu\\)?
 
 - **A) \\((46.08,\ 53.92)\\)** *(correcta)*
 - B) \\((34.32,\ 65.68)\\)
 - C) \\((49.02,\ 50.98)\\)
 - D) \\((42,\ 58)\\)
 
-**Solución.** El intervalo es \\(\bar{x} \pm z\_{0.025}\\,\sigma/\sqrt{n} = 50 \pm 1.96 \cdot 8/4 = 50 \pm 3.92\\) (proposición 4.5). Se supone población normal, o \\(n\\) suficientemente grande para aplicar el teorema central del límite.
+**Solución.** El intervalo es \\(\bar{x} \pm z\_{0.025}\\,\sigma/\sqrt{n} = 50 \pm 1.96 \cdot 8/4 = 50 \pm 3.92\\) (proposición 4.5). La normalidad de la población hace exacto el nivel de 95 %; sin ella, con \\(n = 16\\) el intervalo sería solo aproximado.
 
 **Distractores.** B) usa \\(\sigma\\) en lugar del error estándar \\(\sigma/\sqrt{n}\\). C) divide entre \\(n\\) en lugar de \\(\sqrt{n}\\). D) usa \\(\pm\sigma\\) sin valor crítico.
 
@@ -124,7 +124,7 @@ En una regresión lineal simple se obtuvo \\(S\_{xy} = 24\\) y \\(S\_{xx} = 8\\)
 
 **Solución.** Por la proposición 7.2, \\(\hat{\beta}\_1 = S\_{xy}/S\_{xx} = 24/8 = 3\\).
 
-**Distractores.** B) invierte el cociente; sería la pendiente de la regresión de \\(x\\) sobre \\(y\\) solo si \\(S\_{yy} = S\_{xx}\\), lo que en general no ocurre. C) multiplica. D) resta.
+**Distractores.** B) invierte el cociente, \\(S\_{xx}/S\_{xy}\\). La pendiente de la regresión de \\(x\\) sobre \\(y\\) es \\(S\_{xy}/S\_{yy}\\), y coincide con \\(1/3\\) solo si \\(S\_{yy} = S\_{xy}^2/S\_{xx} = 72\\), es decir, si \\(r^2 = 1\\) y los puntos están sobre una recta. C) multiplica. D) resta.
 
 *Dónde se estudia:* sección 7.1.1.
 
@@ -141,7 +141,7 @@ Analice en qué situación la mediana es preferible a la media como medida de te
 - C) Cuando la variable es nominal
 - D) Cuando todos los datos son iguales
 
-**Solución.** Un solo valor extremo puede llevar la media a cualquier valor, mientras que la mediana solo cambia si se altera casi la mitad de los datos. El teorema 1.14 explica la diferencia: la media minimiza la suma de cuadrados de las desviaciones, que da gran peso a los valores alejados, y la mediana minimiza la suma de los valores absolutos.
+**Solución.** Un solo valor extremo puede llevar la media a cualquier valor, mientras que para llevar la mediana arbitrariamente lejos hay que alterar cerca de la mitad de los datos (su punto de ruptura es \\(1/2\\)); cambiar unos pocos valores puede moverla, pero solo dentro del rango de los datos centrales. El teorema 1.14 explica la diferencia: la media minimiza la suma de cuadrados de las desviaciones, que da gran peso a los valores alejados, y la mediana minimiza la suma de los valores absolutos.
 
 **Distractores.** B) Con muestras grandes de poblaciones simétricas y de colas ligeras, la media es más eficiente: en la normal, la eficiencia relativa de la mediana frente a la media es \\(2/\pi \approx 0.64\\) (sección 3.3.3). C) Con variables nominales no hay orden, y la mediana no está definida; se usa la moda. D) Con datos iguales ambas coinciden.
 
@@ -209,7 +209,7 @@ Analice la diferencia entre un estimador insesgado y uno consistente.
 - C) Todo estimador consistente es insesgado
 - D) Todo estimador insesgado es consistente
 
-**Solución.** Las definiciones 3.16 y 3.20 describen propiedades distintas: la primera, del promedio del estimador para cada \\(n\\); la segunda, de su comportamiento cuando \\(n\\) crece. El estimador \\(\hat{\sigma}^2\\) tiene sesgo \\(-\sigma^2/n\\) y ECM que tiende a cero, de modo que es consistente por el teorema 3.21.
+**Solución.** Las definiciones 3.16 y 3.20 describen propiedades distintas: la primera, del promedio del estimador para cada \\(n\\); la segunda, de su comportamiento cuando \\(n\\) crece. El estimador \\(\hat{\sigma}^2\\) tiene sesgo \\(-\sigma^2/n\\). Si la población tiene cuarto momento finito (por ejemplo, si es normal), su ECM tiende a cero y es consistente por el teorema 3.21. Con varianza finita basta la ley de los grandes números: \\(\hat{\sigma}^2 = \frac{1}{n}\sum X\_i^2 - \overline{X}^2 \to \mathbb{E}[X^2] - \mu^2 = \sigma^2\\) en probabilidad.
 
 **Distractores.** B) y C) se refutan con \\(\hat{\sigma}^2\\). D) se refuta con \\(\hat{\mu} = X\_1\\), que es insesgado para \\(\mu\\) pero tiene la misma distribución para todo \\(n\\) y no converge.
 
@@ -300,7 +300,7 @@ Evalúe la afirmación: «En una regresión lineal simple se obtuvo \\(R^2 = 0.9
 - C) Verdadera si la pendiente es significativa
 - D) Falsa, porque \\(R^2\\) debe ser exactamente 1 para concluir causalidad
 
-**Solución.** Por la definición 7.13, \\(R^2 = SCR/SCT\\), que en la regresión simple es \\(r^2\\): una medida de asociación lineal, simétrica en \\(x\\) e \\(y\\). Una variable de confusión puede producir un \\(R^2\\) alto sin relación causal; solo la asignación aleatoria del tratamiento, propia de un experimento, permite atribuir el efecto (sección 1.4.2).
+**Solución.** Por la definición 7.13, \\(R^2 = SCR/SCT\\), que en la regresión simple es \\(r^2\\): una medida de asociación lineal, simétrica en \\(x\\) e \\(y\\). Una variable de confusión puede producir un \\(R^2\\) alto sin relación causal; la asignación aleatoria del tratamiento, propia de un experimento, es lo que permite atribuir el efecto a partir de los datos (sección 1.4.2). Sin ella, la atribución causal necesita argumentos externos al ajuste, como dice la opción A.
 
 **Distractores.** B) y C) confunden asociación con causalidad; la significancia de la pendiente solo indica que la asociación lineal difícilmente se debe al azar. D) Ningún valor de \\(R^2\\) establece causalidad.
 

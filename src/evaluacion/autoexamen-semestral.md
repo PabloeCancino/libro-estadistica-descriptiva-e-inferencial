@@ -284,7 +284,7 @@ Calcule las frecuencias esperadas bajo independencia, el estadístico \\(X^2\\) 
 
 **26.** \\(\hat{p} = 0.4\\); \\(z = (0.4 - 0.5)/\sqrt{0.25/150} = -2.45\\); \\(p = \Phi(-2.45) = 0.0071 < 0.01\\). Se rechaza \\(H\_0\\). *Puntaje:* 2 por el estadístico, 1 por el valor \\(p\\), 1 por la decisión.
 
-**27.** Todas las esperadas son \\(50 \cdot 50/100 = 25\\). \\(X^2 = 4 \cdot 5^2/25 = 4.0 > 3.841\\), con 1 grado de libertad: se rechaza la independencia (\\(p = 0.046\\)). *Puntaje:* 1, 2 y 1.
+**27.** Todas las esperadas son \\(50 \cdot 50/100 = 25\\). \\(X^2 = 4 \cdot 5^2/25 = 4.0 > 3.841\\), con 1 grado de libertad: se rechaza la independencia (\\(p = 0.046\\)). Para verificarlo con `stats.chi2_contingency` hay que pasar `correction=False`; con la corrección de Yates, que se aplica por omisión, se obtiene \\(3.24\\) y no se rechazaría. *Puntaje:* 1, 2 y 1.
 
 **28.** \\(\hat{\beta}\_1 = 60/40 = 1.5\\), \\(\hat{\beta}\_0 = 20 - 1.5 \cdot 5 = 12.5\\); \\(SCE = S\_{yy} - \hat{\beta}\_1^2 S\_{xx} = 120 - 90 = 30\\); \\(s^2 = 30/10 = 3\\); \\(R^2 = 90/120 = 0.75\\). \\(t = 1.5/\sqrt{3/40} = 5.48 > t\_{0.025,10} = 2.228\\): se rechaza \\(H\_0\\). *Puntaje:* 1 por los coeficientes, 1 por \\(SCE\\) y \\(s^2\\), 1 por \\(R^2\\), 1 por la prueba.
 

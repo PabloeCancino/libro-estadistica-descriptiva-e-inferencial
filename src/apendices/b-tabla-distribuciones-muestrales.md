@@ -34,7 +34,7 @@ Para una observación; con \\(n\\) observaciones la información es \\(nI(\theta
 | \\(\mathrm{Exp}(\lambda)\\) (tasa) | \\(\lambda\\) | \\(1/\overline{X}\\) | \\(1/\lambda^2\\) | no (es sesgado) |
 | \\(\mathcal{N}(\mu, \sigma^2)\\), \\(\sigma\\) conocida | \\(\mu\\) | \\(\overline{X}\\) | \\(1/\sigma^2\\) | sí |
 | \\(\mathcal{N}(\mu, \sigma^2)\\), \\(\mu\\) conocida | \\(\sigma^2\\) | \\(\frac{1}{n}\sum (X\_i - \mu)^2\\) | \\(1/(2\sigma^4)\\) | sí |
-| \\(\mathcal{N}(\mu, \sigma^2)\\), ambos desconocidos | \\(\sigma^2\\) | \\(\frac{1}{n}\sum (X\_i - \overline{X})^2\\) | | sesgado; \\(S^2\\) es insesgado |
+| \\(\mathcal{N}(\mu, \sigma^2)\\), ambos desconocidos | \\(\sigma^2\\) | \\(\frac{1}{n}\sum (X\_i - \overline{X})^2\\) | \\(1/(2\sigma^4)\\) (matriz diagonal) | sesgado; \\(S^2\\) es insesgado |
 | \\(\mathrm{Unif}(0, \theta)\\) | \\(\theta\\) | \\(X\_{(n)}\\) | no regular | la cota no se aplica |
 
 ---
@@ -78,12 +78,12 @@ Aquí \\(S\_p^2 = \big((n\_1 - 1)S\_1^2 + (n\_2 - 1)S\_2^2\big)/(n\_1 + n\_2 - 2
 | \\(\sigma^2 = \sigma\_0^2\\) (normal) | \\((n-1)S^2/\sigma\_0^2\\) | \\(\chi^2\_{n-1}\\) | `chi2.sf` | 5.3.2 |
 | \\(\sigma\_1^2 = \sigma\_2^2\\) (normales) | \\(S\_1^2/S\_2^2\\) | \\(F\_{n\_1-1,\\,n\_2-1}\\) | `f.sf` | 5.3.2 |
 | \\(p = p\_0\\) | \\((\hat{p} - p\_0)/\sqrt{p\_0(1-p\_0)/n}\\) | aprox. \\(\mathcal{N}(0,1)\\); exacta binomial | `binomtest` | 5.3.3 |
-| \\(p\_1 = p\_2\\) | \\(z\\) con \\(\hat{p}\\) combinada | aprox. \\(\mathcal{N}(0,1)\\) | | 5.3.3 |
-| \\(\theta = \theta\_0\\) (RV) | \\(-2\ln\Lambda\\) | aprox. \\(\chi^2\_r\\) (Wilks) | | 5.2.2 |
+| \\(p\_1 = p\_2\\) | \\(z\\) con \\(\hat{p}\\) combinada | aprox. \\(\mathcal{N}(0,1)\\) | cálculo manual con `norm.sf` | 5.3.3 |
+| \\(\theta = \theta\_0\\) (RV) | \\(-2\ln\Lambda\\) | aprox. \\(\chi^2\_r\\) (Wilks) | cálculo manual con `chi2.sf` | 5.2.2 |
 | bondad de ajuste, \\(k\\) clases | \\(X^2 = \sum (N\_j - E\_j)^2/E\_j\\) | aprox. \\(\chi^2\_{k-1-m}\\) | `chisquare(..., ddof=m)` | 6.1 |
-| independencia u homogeneidad \\(r \times c\\) | \\(X^2\\) con \\(\hat{E}\_{jl} = N\_{j\cdot}N\_{\cdot l}/n\\) | aprox. \\(\chi^2\_{(r-1)(c-1)}\\) | `chi2_contingency` | 6.1 |
+| independencia u homogeneidad \\(r \times c\\) | \\(X^2\\) con \\(\hat{E}\_{jl} = N\_{j\cdot}N\_{\cdot l}/n\\) | aprox. \\(\chi^2\_{(r-1)(c-1)}\\) | `chi2_contingency(..., correction=False)` | 6.1 |
 | mediana \\(= m\_0\\) | número de signos positivos | \\(\mathrm{Bin}(n, 1/2)\\) | `binomtest` | 6.2.1 |
-| simetría respecto a \\(m\_0\\) | \\(W^+\\) de Wilcoxon | exacta tabulada; media \\(n(n+1)/4\\) | `wilcoxon` | 6.2.2 |
+| simetría respecto a \\(m\_0\\) | \\(W^+\\) de Wilcoxon | exacta tabulada; media \\(n(n+1)/4\\) | `wilcoxon(..., alternative='greater')` | 6.2.2 |
 | \\(F = G\\) | \\(U\\) de Mann-Whitney | exacta tabulada; media \\(n\_1 n\_2/2\\) | `mannwhitneyu` | 6.2.3 |
 | normalidad | \\(W\\) de Shapiro-Wilk | tabulada | `shapiro` | 6.3.1 |
 | varianzas iguales en \\(k\\) grupos | Levene | aprox. \\(F\\) | `levene` | 6.3.1 |
@@ -91,4 +91,4 @@ Aquí \\(S\_p^2 = \big((n\_1 - 1)S\_1^2 + (n\_2 - 1)S\_2^2\big)/(n\_1 + n\_2 - 2
 | \\(\mu\_1 = \dots = \mu\_k\\) | \\(F = CM\_{\text{trat}}/CME\\) | \\(F\_{k-1,\\,N-k}\\) | `f_oneway` | 7.2.2 |
 | \\(k\\) distribuciones iguales | Kruskal-Wallis | aprox. \\(\chi^2\_{k-1}\\) | `kruskal` | 7.2.2 |
 
-Todas las funciones están en `scipy.stats`. En una prueba unilateral los valores críticos son \\(z\_\alpha\\), \\(t\_{\alpha,\nu}\\), etcétera; en una bilateral, \\(z\_{\alpha/2}\\), \\(t\_{\alpha/2,\nu}\\). Por la dualidad de la sección 5.4.1, la prueba bilateral de nivel \\(\alpha\\) rechaza \\(H\_0 : \theta = \theta\_0\\) si y solo si \\(\theta\_0\\) queda fuera del intervalo de nivel \\(1 - \alpha\\) construido con el mismo pivote.
+Todas las funciones están en `scipy.stats`. En tablas \\(2 \times 2\\), `chi2_contingency` aplica por omisión la corrección de Yates (sección 6.1); con `correction=False` se obtiene el \\(X^2\\) de Pearson de la tabla. En la prueba bilateral, `wilcoxon` devuelve como estadístico \\(\min(W^+, W^-)\\) y no \\(W^+\\); con `alternative='greater'` (o `'less'`) devuelve \\(W^+\\), y el valor p bilateral no cambia por esa convención. En una prueba unilateral los valores críticos son \\(z\_\alpha\\), \\(t\_{\alpha,\nu}\\), etcétera; en una bilateral, \\(z\_{\alpha/2}\\), \\(t\_{\alpha/2,\nu}\\). Por la dualidad de la sección 5.4.1, la prueba bilateral de nivel \\(\alpha\\) rechaza \\(H\_0 : \theta = \theta\_0\\) si y solo si \\(\theta\_0\\) queda fuera del intervalo de nivel \\(1 - \alpha\\) construido con el mismo pivote.
