@@ -17,6 +17,13 @@ Cuando una de las variables se considera explicativa y la otra respuesta, se col
 
 **Ejemplo 1.27 (El cuarteto de Anscombe).** Anscombe (1973) construyó cuatro conjuntos de once pares con los mismos resúmenes numéricos: en los cuatro, \\(\bar{x} = 9\\), \\(s\_x^2 = 11\\), \\(\bar{y} \approx 7.50\\), \\(s\_y^2 \approx 4.12\\), coeficiente de correlación \\(r \approx 0.816\\) y recta de mínimos cuadrados \\(y \approx 3.00 + 0.500\\,x\\). Sus diagramas de dispersión son, sin embargo, completamente distintos: el primero muestra una nube lineal con ruido; el segundo, una curva perfecta; el tercero, diez puntos prácticamente alineados (salvo el redondeo a dos decimales) y un punto atípico; el cuarto, una columna vertical de diez puntos y un punto aislado que determina por sí solo la pendiente. Los datos se dan en el laboratorio de la unidad. La lección es permanente: ningún resumen numérico sustituye a la gráfica.
 
+La Figura 1.4 muestra los cuatro diagramas con su recta común.
+
+<figure class="figura">
+<img src="../img/unidad1/anscombe.svg" alt="Cuatro diagramas de dispersión con la misma recta y aproximadamente igual a 3 más 0.5 x. I: nube lineal con ruido. II: los puntos siguen una parábola. III: diez puntos sobre una recta de menor pendiente y un punto muy arriba. IV: diez puntos en la vertical x = 8 y un punto aislado en x = 19 que fija la pendiente. En los cuatro r = 0.816 o 0.817." width="820">
+<figcaption><strong>Figura 1.4.</strong> El cuarteto de Anscombe (1973). Los cuatro conjuntos tienen las mismas medias, varianzas, correlación y recta de mínimos cuadrados. Generada con <code>graficas/u1_anscombe.py</code>.</figcaption>
+</figure>
+
 ---
 
 ## 1.3.2 Coeficiente de correlación y sus propiedades

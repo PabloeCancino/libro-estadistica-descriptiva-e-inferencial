@@ -107,6 +107,13 @@ f(x) = \frac{\Gamma\big(\frac{\nu\_1+\nu\_2}{2}\big)}{\Gamma\big(\frac{\nu\_1}{2
 
 La propiedad (4) permitía, cuando se usaban tablas impresas, obtener los valores críticos inferiores a partir de los superiores. Con software basta `stats.f.isf(alpha, nu1, nu2)` para \\(F\_{\alpha, \nu\_1, \nu\_2}\\) y `stats.f.ppf(alpha, nu1, nu2)` para \\(F\_{1-\alpha, \nu\_1, \nu\_2}\\).
 
+La Figura 2.1 reúne las tres familias. La ji cuadrada es asimétrica y su centro se desplaza a la derecha al crecer \\(\nu\\), pues su media es \\(\nu\\). La \\(t\\) es simétrica, con colas más pesadas que las de la normal, que se adelgazan al crecer \\(\nu\\) (proposición 2.11). La \\(F\\), como cociente de ji cuadradas, solo toma valores positivos.
+
+<figure class="figura">
+<img src="../img/unidad2/densidades-ji-t-f.svg" alt="Tres paneles de densidades. Ji cuadrada con 1, 2, 4 y 8 grados de libertad: asimétricas a la derecha, con el pico desplazándose a la derecha. t de Student con 1, 3 y 10 grados de libertad junto a la normal estándar discontinua: simétricas, más bajas en el centro y con colas más altas que la normal; la de 10 grados casi coincide con ella. F con (2, 10), (5, 10) y (10, 30) grados de libertad: todas sobre valores positivos, la primera decreciente y las otras con un pico cerca de 1." width="820">
+<figcaption><strong>Figura 2.1.</strong> Densidades \(\chi^2_\nu\), \(t_\nu\) y \(F_{\nu_1, \nu_2}\) para varios grados de libertad. En el panel central, la curva discontinua es \(\mathcal{N}(0, 1)\). Generada con <code>graficas/u2_distribuciones.py</code>.</figcaption>
+</figure>
+
 ---
 
 ## 2.2.2 Independencia de la media y la varianza muestrales

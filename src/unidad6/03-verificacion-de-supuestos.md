@@ -33,6 +33,13 @@ En consecuencia, si los datos provienen de alguna distribución normal, el gráf
 | Curvatura cóncava | asimetría negativa |
 | Uno o dos puntos aislados en un extremo | posibles valores atípicos |
 
+La Figura 6.1 dibuja cada forma de la tabla con cuantiles teóricos, sin la variabilidad de una muestra. Es la referencia con la que se comparan los gráficos de datos reales y los de la práctica 6.4.
+
+<figure class="figura">
+<img src="../img/unidad6/qq-formas.svg" alt="Seis gráficos QQ contra la normal estándar, cada uno con una recta discontinua por los cuartiles. Normal: puntos sobre la recta. t con 3 grados de libertad: extremos más alejados que la recta, forma de S invertida. Uniforme: extremos más cerca del centro, forma de S. Ji cuadrada con 3 grados: curva convexa. Ji cuadrada negativa: curva cóncava. Normal con un atípico: puntos sobre la recta salvo el último, muy arriba." width="780">
+<figcaption><strong>Figura 6.1.</strong> Formas típicas del gráfico QQ normal, calculadas con los cuantiles exactos de cada distribución en las posiciones \(p_k = (k - 0.5)/40\). La recta discontinua pasa por los cuartiles. Generada con <code>graficas/u6_qq_formas.py</code>.</figcaption>
+</figure>
+
 Con muestras pequeñas, incluso datos normales producen gráficos con cierta ondulación. Por eso conviene educar el ojo comparando el gráfico observado con gráficos de muestras normales simuladas del mismo tamaño (práctica 6.4 del laboratorio).
 
 ### La prueba de Shapiro-Wilk

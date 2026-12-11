@@ -26,6 +26,13 @@ La escala de densidad es la correcta cuando las clases tienen amplitudes distint
 
 La elección del número de clases afecta mucho la forma del histograma. Pocas clases ocultan la estructura; demasiadas producen un perfil errático. Dos reglas usuales son la de **Sturges**, \\(k = \lceil 1 + \log\_2 n \rceil\\), adecuada para datos aproximadamente normales y \\(n\\) moderado, y la de **Freedman-Diaconis**, que fija la amplitud \\(h = 2\\,\mathrm{RIC}\\, n^{-1/3}\\), donde RIC es el rango intercuartílico (sección 1.2.3). Ninguna es definitiva; conviene probar varias.
 
+La Figura 1.2 muestra el efecto sobre una misma muestra de 200 datos de una exponencial de media 2. Con cinco clases se pierde la caída rápida de la densidad cerca de cero; con la regla de Sturges (9 clases) la forma ya se reconoce, y con la de Freedman-Diaconis (26 clases) aparece más detalle, pero también más irregularidad en la cola.
+
+<figure class="figura">
+<img src="../img/unidad1/histogramas-clases.svg" alt="Tres histogramas en escala de densidad de la misma muestra, con la densidad exponencial superpuesta. Con 5 clases las barras son anchas y la primera queda muy por debajo del pico de la densidad en cero. Con 9 clases (Sturges) el perfil sigue la caída de la curva. Con 26 clases (Freedman-Diaconis) el perfil sigue la curva con más detalle y se vuelve irregular en la cola." width="760">
+<figcaption><strong>Figura 1.2.</strong> Histogramas en escala de densidad de una muestra de 200 datos de una exponencial de media 2 (la de la práctica 1.2 del laboratorio, semilla 244), con tres reglas para el número de clases. La curva es la densidad teórica. Generada con <code>graficas/u1_histogramas.py</code>.</figcaption>
+</figure>
+
 El **diagrama de tallo y hoja** es un histograma que conserva los datos. Cada valor se separa en un tallo (los dígitos principales) y una hoja (el dígito siguiente). Por ejemplo, con las calificaciones 58, 62, 67, 67, 71, 73, 74, 78, 80, 85, 91:
 
 ```text
@@ -156,6 +163,13 @@ Q\_1 - 1.5\\,\mathrm{RIC} \quad \text{y} \quad Q\_3 + 1.5\\,\mathrm{RIC}.
 \\]
 
 Los datos fuera de las cercas se marcan individualmente como **posibles valores atípicos**.
+
+La Figura 1.3 construye el diagrama para las once calificaciones de la sección 1.2.1 más un dato adicional, 35. Con la definición 1.20, \\(Q\_1 = x\_{(3)} = 62\\) y \\(Q\_3 = x\_{(9)} = 78\\); las cercas quedan en 38 y 102, los bigotes llegan a 58 y 91, y el 35 se marca aparte.
+
+<figure class="figura">
+<img src="../img/unidad1/diagrama-caja.svg" alt="Diagrama de caja horizontal sobre el eje de calificaciones, con los doce datos dibujados arriba. La caja va de Q1 = 62 a Q3 = 78, con la mediana en 72 y RIC = 16. Los bigotes llegan a 58 y 91. Dos líneas discontinuas marcan las cercas en 38 y 102. El dato 35 queda fuera de la cerca inferior y se marca como atípico." width="720">
+<figcaption><strong>Figura 1.3.</strong> Diagrama de caja de las calificaciones 35, 58, 62, 67, 67, 71, 73, 74, 78, 80, 85 y 91, con los cuartiles de la definición 1.20 y la mediana de la definición 1.13. Generada con <code>graficas/u1_caja.py</code>.</figcaption>
+</figure>
 
 La constante 1.5, propuesta por Tukey, tiene una justificación probabilística.
 
