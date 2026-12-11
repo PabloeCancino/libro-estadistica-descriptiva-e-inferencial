@@ -70,13 +70,13 @@ f\_{X+Y}(u) = \int\_{-\infty}^{\infty} f\_X(u - v)\\, f\_Y(v)\\, dv .
 
 **Márkov** (Teorema 5.1). Si \\(X \ge 0\\) y \\(a > 0\\), entonces \\(\mathbb{P}(X \ge a) \le \mathbb{E}[X]/a\\).
 
-**Chebyshev** (Teorema 5.2). Si \\(X\\) tiene media \\(\mu\\) y varianza \\(\sigma^2\\) finita, entonces para todo \\(k > 0\\),
+**Chebyshev** (Teorema 5.2). Si \\(X\\) tiene media \\(\mu\\) y varianza \\(\sigma^2\\) finita y positiva, entonces para todo \\(k > 0\\),
 
 \\[
 \mathbb{P}\big(\lvert X - \mu \rvert \ge k\sigma\big) \le \frac{1}{k^2} .
 \\]
 
-*Uso:* versión para datos (proposición 1.17). La desigualdad de Márkov aplicada al error cuadrático da la consistencia de los estimadores cuyo ECM tiende a cero (sección 3.2.2).
+Se exige \\(\sigma > 0\\): si \\(\sigma = 0\\), \\(X = \mu\\) casi seguramente, el evento \\(\lvert X - \mu \rvert \ge 0\\) tiene probabilidad 1 y la cota falla para \\(k > 1\\). *Uso:* versión para datos (proposición 1.17). La desigualdad de Márkov aplicada al error cuadrático da la consistencia de los estimadores cuyo ECM tiende a cero (sección 3.2.2).
 
 **Jensen** (Teorema 5.5). Si \\(g\\) es convexa y \\(X\\) y \\(g(X)\\) son integrables, entonces \\(g\big(\mathbb{E}[X]\big) \le \mathbb{E}\big[g(X)\big]\\). *Uso:* con \\(g(x) = x^2\\) se obtiene \\(\mathbb{E}[S] \le \sigma\\): \\(S\\) subestima en promedio a \\(\sigma\\) aunque \\(S^2\\) sea insesgado (ejercicio 10 de la Unidad 3).
 
