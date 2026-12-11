@@ -73,3 +73,15 @@ n \ge \frac{2\\,(1.960 + 1.282)^2\\,(12)^2}{5^2} = 121.05,
 es decir, 122 estudiantes por grupo. Con potencia 0.80 bastarían 91.
 
 La determinación del tamaño de muestra obliga a precisar, antes de recolectar los datos, qué diferencia es importante en la práctica. Esa pregunta, que la estadística no puede contestar sola, es la que separa la significancia estadística de la relevancia práctica.
+
+
+<div class="trampa">
+
+**Leer «significativo» como «importante».** La Figura 5.3 compara tres estudios hipotéticos con el planteamiento del ejemplo 5.20. El estudio A, con 5000 alumnos por grupo, detecta una diferencia de un punto con un valor p minúsculo, y todo su intervalo queda lejos de los 5 puntos que harían valioso al método. El estudio B, con 15 alumnos por grupo, no es significativo, pero su intervalo llega a diferencias de casi 15 puntos: no muestra que el método sea inútil, sino que el estudio fue demasiado pequeño para decidir. El estudio C, con el tamaño calculado en el ejemplo, descarta el efecto nulo y ubica la diferencia entre 3 y 9 puntos.
+
+<figure class="figura">
+<img src="../img/unidad5/trampa-significancia.svg" alt="Tres intervalos horizontales para la diferencia de calificación media, con una zona sombreada a partir de 5 puntos marcada como diferencias relevantes. Estudio A, 5000 por grupo: intervalo muy corto alrededor de 1, p menor que 0.001. Estudio B, 15 por grupo: intervalo de −2.6 a 14.6, p = 0.17. Estudio C, 122 por grupo: intervalo de 3.0 a 9.0, p menor que 0.001." width="680">
+<figcaption><strong>Figura 5.3.</strong> Intervalos de 95 % para la diferencia de medias en tres estudios hipotéticos con \(\sigma = 12\), como en el ejemplo 5.20. La zona sombreada son las diferencias de al menos 5 puntos. Generada con <code>graficas/u5_trampa_significancia.py</code>.</figcaption>
+</figure>
+
+</div>

@@ -76,6 +76,13 @@ Equivalentemente, el valor p es el menor nivel de significancia con el que los d
 
 En consecuencia, bajo \\(H\_0\\) se cumple \\(\mathbb{P}(P \le \alpha) = \alpha\\) para todo \\(\alpha\\), que es justamente el control del error tipo I. Bajo la alternativa, la distribución de \\(P\\) se concentra cerca del cero, tanto más cuanto mayor es la potencia.
 
+La Figura 5.2 lo muestra con la prueba del ejemplo 5.5. A la izquierda, el valor p de un estadístico observado \\(z = 2.1\\) es el área de la cola superior, 0.018. En los otros dos paneles están las probabilidades exactas de que el valor p caiga en cada intervalo de ancho 0.05. Bajo \\(H\_0\\) todas valen 0.05, como asegura la proposición 5.7; bajo la alternativa \\(\mu = \mu\_0 + 5\\), la primera vale 0.804, que es la potencia del ejemplo.
+
+<figure class="figura">
+<img src="../img/unidad5/valor-p.svg" alt="Tres paneles. Izquierda: densidad normal estándar con la cola a la derecha de z = 2.1 sombreada; su área es p = 0.018. Centro: veinte barras de igual altura, 0.05, para los intervalos del valor p entre 0 y 1 bajo H0. Derecha: bajo la alternativa, la primera barra, valores p entre 0 y 0.05, mide 0.804 y las demás son muy bajas y decrecientes." width="820">
+<figcaption><strong>Figura 5.2.</strong> El valor p en la prueba del ejemplo 5.5 (\(\sigma = 10\), \(n = 25\)). Izquierda: valor p como área de cola bajo \(H_0\). Centro y derecha: probabilidad de que el valor p caiga en cada intervalo de ancho 0.05, bajo \(H_0\) y bajo \(\mu = \mu_0 + 5\); las barras son exactas, no simuladas. Generada con <code>graficas/u5_valor_p.py</code>.</figcaption>
+</figure>
+
 **Lo que el valor p no es.** La Asociación Estadounidense de Estadística (Wasserstein y Lazar, 2016) resumió los errores de interpretación más comunes:
 
 1. El valor p **no** es la probabilidad de que \\(H\_0\\) sea verdadera, ni la probabilidad de que los datos se deban al azar. Se calcula **suponiendo** \\(H\_0\\); no le asigna probabilidad.

@@ -77,6 +77,17 @@ Tres advertencias acompañan siempre al coeficiente de correlación.
 
 **Correlación no implica causalidad.** Dos variables pueden estar correlacionadas porque ambas dependen de una tercera, como en el ejemplo 1.8, o por mera coincidencia en series que crecen con el tiempo. Solo un diseño experimental (sección 1.4) permite atribuir una relación a una causa.
 
+<div class="trampa">
+
+**Concluir sin mirar la gráfica.** Un valor de \\(r\\) cercano a cero suele leerse como «no hay relación», y uno alto como «la relación es lineal». La Figura 1.5 muestra por qué ninguna de las dos lecturas es segura. A la izquierda están los pares de la primera advertencia: \\(y\\) es función exacta de \\(x\\) y, aun así, \\(r = 0\\). A la derecha, dos grupos con relación negativa dentro de cada uno producen, al juntarlos, una correlación de 0.80; la variable que separa a los grupos cumple el papel de la tercera variable del ejemplo 1.8.
+
+<figure class="figura">
+<img src="../img/unidad1/trampa-correlacion.svg" alt="Izquierda: cinco puntos sobre la parábola y igual a x al cuadrado, con x de −2 a 2; el coeficiente de correlación es 0. Derecha: dos nubes de 25 puntos; en cada una los puntos bajan de izquierda a derecha (r de −0.82 y −0.79), pero la segunda nube está arriba y a la derecha de la primera, y la recta ajustada a todos sube, con r = 0.80." width="720">
+<figcaption><strong>Figura 1.5.</strong> Izquierda: \(y = x^2\) con \(x = -2, \dots, 2\). Derecha: datos simulados (semilla 244) de dos grupos; la recta discontinua se ajusta a los 50 puntos juntos. Generada con <code>graficas/u1_trampa_correlacion.py</code>.</figcaption>
+</figure>
+
+</div>
+
 **Ejemplo 1.30.** Considérense los pares \\((1, 2), (2, 3), (3, 5), (4, 4), (5, 6)\\). Se tiene \\(\bar{x} = 3\\), \\(\bar{y} = 4\\), y
 
 | \\(x\_i - \bar{x}\\) | \\(-2\\) | \\(-1\\) | \\(0\\) | \\(1\\) | \\(2\\) | Suma |
