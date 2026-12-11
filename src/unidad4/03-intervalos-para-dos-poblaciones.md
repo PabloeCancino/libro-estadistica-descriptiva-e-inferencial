@@ -76,6 +76,17 @@ Si las mediciones de un mismo par están correlacionadas positivamente, como sue
 
 Se obtiene \\(\bar{d} = 16.83\\) y \\(s\_D = 6.01\\). Con \\(t\_{0.025,5} = 2.571\\), el intervalo de 95 % para el aumento medio es \\(16.83 \pm 6.31 = [10.52,\ 23.14]\\) ms. Si se ignorara el emparejamiento y se tratara a las dos columnas como muestras independientes, el intervalo de Welch sería \\([-14.3,\ 48.0]\\), que incluye el cero: la variabilidad entre estudiantes, que el emparejamiento elimina, ocultaría el efecto.
 
+<div class="trampa">
+
+**Ignorar el emparejamiento.** El final del ejemplo 4.10 lo dice con números y la Figura 4.2 lo muestra. Las seis líneas suben: cada estudiante tarda más después de la noche sin dormir. Pero los estudiantes difieren mucho entre sí, de 250 a 318 ms antes de la desvelada. El análisis pareado trabaja con las seis diferencias y deja fuera esa variación; el de muestras independientes la conserva en el error estándar, y su intervalo incluye el cero.
+
+<figure class="figura">
+<img src="../img/unidad4/trampa-pareadas.svg" alt="Izquierda: seis segmentos, uno por estudiante, que unen su tiempo antes (entre 250 y 318 ms) con su tiempo después (entre 265 y 341 ms); los seis suben. Derecha: dos intervalos para el aumento medio; el pareado, de 10.5 a 23.1, queda a la derecha del cero; el de Welch, de −14.3 a 48.0, cruza el cero." width="720">
+<figcaption><strong>Figura 4.2.</strong> Datos del ejemplo 4.10. Izquierda: tiempo de reacción de cada estudiante antes y después. Derecha: intervalos de 95 % para el aumento medio con el análisis pareado y tratando las columnas como muestras independientes (Welch). Generada con <code>graficas/u4_trampa_pareadas.py</code>.</figcaption>
+</figure>
+
+</div>
+
 ---
 
 ## 4.3.2 Cociente de varianzas

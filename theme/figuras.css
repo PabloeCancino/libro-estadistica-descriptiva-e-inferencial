@@ -51,3 +51,33 @@ pre.mermaid-fuente {
     break-inside: avoid;
   }
 }
+
+/* Recuadros «Trampa frecuente»: un error de lectura o de análisis, con su figura. */
+div.trampa {
+  margin: 1.8em 0;
+  padding: 0.2em 1.2em 0.4em;
+  border-left: 4px solid #f47230;
+  border-radius: 0 8px 8px 0;
+  background: var(--quote-bg);
+}
+
+div.trampa::before {
+  content: "Trampa frecuente";
+  display: block;
+  margin-top: 0.7em;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d4581a;
+}
+
+html.navy div.trampa::before,
+html.coal div.trampa::before,
+html.ayu div.trampa::before {
+  color: #f59a6b;
+}
+
+div.trampa figure.figura {
+  margin: 1.2em auto 0.8em;
+}

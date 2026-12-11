@@ -174,7 +174,16 @@ Los dos intervalos son más angostos en \\(x\_0 = \bar{x}\\) y se ensanchan al a
 
 **Ejemplo 7.11.** En el ejemplo 7.4, para \\(x\_0 = 5\\) horas, \\(\hat{\mu}(5) = 69.12\\) y \\(h\_0 = 1/10 + 1/60 = 0.1167\\). El intervalo de 95 % para la calificación media de quienes estudian 5 horas es \\([67.5,\\, 70.7]\\); el intervalo de predicción para un estudiante en particular es \\([64.2,\\, 74.0]\\).
 
-> **Extrapolación.** Las fórmulas se pueden evaluar en cualquier \\(x\_0\\), pero el modelo solo se apoyó en datos con \\(x\\) entre 2 y 10. Predecir la calificación de quien estudia 30 horas supone que la relación sigue siendo lineal fuera del rango observado, y nada en los datos respalda ese supuesto.
+<div class="trampa">
+
+**Extrapolación.** Las fórmulas se pueden evaluar en cualquier \\(x\_0\\), pero el modelo solo se apoyó en datos con \\(x\\) entre 2 y 10. Predecir la calificación de quien estudia 30 horas supone que la relación sigue siendo lineal fuera del rango observado, y nada en los datos respalda ese supuesto. La Figura 7.2 lo hace evidente: prolongada hasta 30 horas, la recta del ejemplo 7.4 predice una calificación de 163.7, muy por encima del máximo posible.
+
+<figure class="figura">
+<img src="../img/unidad7/trampa-extrapolacion.svg" alt="Los diez puntos del ejemplo 7.4 entre 2 y 10 horas, en una franja sombreada marcada como rango de los datos. La recta ajustada continúa en línea discontinua hasta 30 horas, cruza la línea de calificación máxima 100 cerca de 13 horas y llega a 163.7 en 30 horas." width="620">
+<figcaption><strong>Figura 7.2.</strong> La recta del ejemplo 7.4 prolongada fuera del rango observado de \(x\). Generada con <code>graficas/u7_trampa_extrapolacion.py</code>.</figcaption>
+</figure>
+
+</div>
 
 ## 7.1.4 Coeficiente de determinación y análisis de residuos
 
@@ -225,9 +234,9 @@ Las gráficas de diagnóstico usuales son:
 Si el modelo es adecuado, la primera gráfica es una banda horizontal sin estructura alrededor del cero. Cuando aparece curvatura, puede convenir transformar alguna de las variables (por ejemplo, con logaritmos) o agregar un término cuadrático, lo que conduce a la regresión múltiple. Cuando aparece un embudo, la transformación logarítmica de la respuesta suele estabilizar la varianza.
 
 
-La Figura 7.2 es la gráfica de residuos del ejemplo 7.4. No muestra curvatura ni forma de embudo. El residuo estandarizado del estudiante con 6 horas y 68 puntos, \\(-2.58\\), es el único fuera de \\(\pm 2\\) y no llega a 3.
+La Figura 7.3 es la gráfica de residuos del ejemplo 7.4. No muestra curvatura ni forma de embudo. El residuo estandarizado del estudiante con 6 horas y 68 puntos, \\(-2.58\\), es el único fuera de \\(\pm 2\\) y no llega a 3.
 
 <figure class="figura">
 <img src="../img/unidad7/residuos-ajustados.svg" alt="Residuos estandarizados de las diez observaciones contra los valores ajustados, entre 58 y 88. Nueve puntos quedan entre −0.3 y 1.1 sin patrón; uno, con valor ajustado 72.9, está en −2.58, por debajo de la línea discontinua en −2." width="600">
-<figcaption><strong>Figura 7.2.</strong> Residuos estandarizados contra valores ajustados en el ejemplo 7.4, con líneas en \(\pm 2\). Generada con <code>graficas/u7_regresion.py</code>.</figcaption>
+<figcaption><strong>Figura 7.3.</strong> Residuos estandarizados contra valores ajustados en el ejemplo 7.4, con líneas en \(\pm 2\). Generada con <code>graficas/u7_regresion.py</code>.</figcaption>
 </figure>

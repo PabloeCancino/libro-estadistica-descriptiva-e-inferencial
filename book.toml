@@ -16,6 +16,7 @@ mathjax-support = true
 git-repository-url = "https://github.com/PabloeCancino/libro-estadistica-descriptiva-e-inferencial"
 site-url = "/libro-estadistica-descriptiva-e-inferencial/"
 additional-css = ["theme/figuras.css"]
+additional-js = ["theme/mermaid-init.js"]
 
 [output.html.search]
 enable = true

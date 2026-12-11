@@ -92,3 +92,72 @@ Aquí \\(S\_p^2 = \big((n\_1 - 1)S\_1^2 + (n\_2 - 1)S\_2^2\big)/(n\_1 + n\_2 - 2
 | \\(k\\) distribuciones iguales | Kruskal-Wallis | aprox. \\(\chi^2\_{k-1}\\) | `kruskal` | 7.2.2 |
 
 Todas las funciones están en `scipy.stats`. En tablas \\(2 \times 2\\), `chi2_contingency` aplica por omisión la corrección de Yates (sección 6.1); con `correction=False` se obtiene el \\(X^2\\) de Pearson de la tabla. En la prueba bilateral, que es la opción por omisión, `wilcoxon` da el valor p bilateral correcto, pero devuelve como estadístico \\(\min(W^+, W^-)\\) y no \\(W^+\\). Con `alternative='greater'` o `alternative='less'` devuelve \\(W^+\\), junto con el valor p unilateral de esa alternativa; para la prueba bilateral, \\(W^+\\) se obtiene aparte, sumando los rangos de las diferencias positivas. En una prueba unilateral los valores críticos son \\(z\_\alpha\\), \\(t\_{\alpha,\nu}\\), etcétera; en una bilateral, \\(z\_{\alpha/2}\\), \\(t\_{\alpha/2,\nu}\\). Por la dualidad de la sección 5.4.1, la prueba bilateral de nivel \\(\alpha\\) rechaza \\(H\_0 : \theta = \theta\_0\\) si y solo si \\(\theta\_0\\) queda fuera del intervalo de nivel \\(1 - \alpha\\) construido con el mismo pivote.
+
+---
+
+## B.5 Mapa para elegir una prueba
+
+Las Figuras B.1 y B.2 orientan la elección de una prueba a partir de la pregunta y de la forma en que se obtuvieron los datos. Son un índice de la tabla B.4, no un sustituto de las secciones: cada hoja lleva a la sección donde se deducen la prueba y sus condiciones. Responder «sí» a una pregunta sobre supuestos exige revisarlos con las herramientas de la sección 6.3, y qué tan grande debe ser \\(n\\) para apoyarse en el teorema central del límite depende de la asimetría de la población (sección 2.4.1); no hay un umbral fijo.
+
+<figure class="figura">
+
+```mermaid
+flowchart TD
+  accTitle: Mapa para elegir una prueba sobre medias o ubicación
+  accDescr: Con una muestra, la prueba t o las pruebas de signos y de Wilcoxon. Con dos muestras pareadas, la t pareada o Wilcoxon sobre las diferencias. Con dos muestras independientes, la t de Welch o Mann-Whitney. Con tres o más grupos independientes, el ANOVA o Kruskal-Wallis.
+  M{"¿Cuántas muestras<br/>y de qué tipo?"}
+  M -->|"Una"| M1{"¿Normalidad razonable<br/>o n grande?"}
+  M -->|"Dos, pareadas"| M2{"¿Diferencias normales<br/>o n grande?"}
+  M -->|"Dos, independientes"| M3{"¿Normalidad razonable<br/>o n grandes?"}
+  M -->|"k ≥ 3, independientes"| M4{"¿Normalidad y<br/>varianza común?"}
+  M1 -->|Sí| T1["t de una muestra<br/><small>5.3.1</small>"]
+  M1 -->|No| N1["Signos o Wilcoxon<br/><small>6.2.1 y 6.2.2</small>"]
+  M2 -->|Sí| T2["t pareada<br/><small>5.3.1</small>"]
+  M2 -->|No| N2["Wilcoxon sobre<br/>las diferencias<br/><small>6.2.2</small>"]
+  M3 -->|Sí| T3["t de Welch<br/><small>5.3.1</small>"]
+  M3 -->|No| N3["Mann-Whitney<br/><small>6.2.3</small>"]
+  M4 -->|Sí| T4["ANOVA de un factor<br/><small>7.2.2</small>"]
+  M4 -->|No| N4["Kruskal-Wallis<br/><small>7.2.2</small>"]
+  click T1 "../unidad5/03-pruebas-para-una-y-dos-poblaciones.html" "Ir a la sección 5.3"
+  click T2 "../unidad5/03-pruebas-para-una-y-dos-poblaciones.html" "Ir a la sección 5.3"
+  click T3 "../unidad5/03-pruebas-para-una-y-dos-poblaciones.html" "Ir a la sección 5.3"
+  click N1 "../unidad6/02-pruebas-no-parametricas.html" "Ir a la sección 6.2"
+  click N2 "../unidad6/02-pruebas-no-parametricas.html" "Ir a la sección 6.2"
+  click N3 "../unidad6/02-pruebas-no-parametricas.html" "Ir a la sección 6.2"
+  click T4 "../unidad7/02-analisis-de-varianza-de-un-factor.html" "Ir a la sección 7.2"
+  click N4 "../unidad7/02-analisis-de-varianza-de-un-factor.html" "Ir a la sección 7.2"
+```
+
+<figcaption><strong>Figura B.1.</strong> Pruebas sobre medias o ubicación. Cada hoja es un enlace a la sección donde se desarrolla la prueba.</figcaption>
+</figure>
+
+<figure class="figura">
+
+```mermaid
+flowchart TD
+  accTitle: Mapa para elegir una prueba sobre proporciones, varianzas, variables categóricas o relación lineal
+  accDescr: Proporciones, sección 5.3.3. Varianzas, pruebas ji cuadrada y F de la sección 5.3.2. Una variable categórica contra un modelo, bondad de ajuste. Dos variables categóricas, independencia u homogeneidad. Relación lineal entre dos variables numéricas, prueba de beta uno igual a cero.
+  Q{"¿Sobre qué es<br/>la hipótesis?"}
+  Q -->|"Una o dos proporciones"| P["Pruebas para proporciones<br/><small>5.3.3</small>"]
+  Q -->|"Una o dos varianzas"| V["Pruebas χ² y F<br/><small>5.3.2 · exigen normalidad</small>"]
+  Q -->|"Una variable categórica<br/>contra un modelo"| B["Bondad de ajuste<br/><small>6.1.1</small>"]
+  Q -->|"Dos variables categóricas"| C{"¿Tamaños de grupo<br/>fijados de antemano?"}
+  C -->|No| CI["Independencia<br/><small>6.1.2</small>"]
+  C -->|Sí| CH["Homogeneidad<br/><small>6.1.2</small>"]
+  Q -->|"Relación lineal entre<br/>dos variables numéricas"| R["Prueba de β₁ = 0<br/><small>7.1.3</small>"]
+  click P "../unidad5/03-pruebas-para-una-y-dos-poblaciones.html" "Ir a la sección 5.3"
+  click V "../unidad5/03-pruebas-para-una-y-dos-poblaciones.html" "Ir a la sección 5.3"
+  click B "../unidad6/01-pruebas-ji-cuadrada.html" "Ir a la sección 6.1"
+  click CI "../unidad6/01-pruebas-ji-cuadrada.html" "Ir a la sección 6.1"
+  click CH "../unidad6/01-pruebas-ji-cuadrada.html" "Ir a la sección 6.1"
+  click R "../unidad7/01-regresion-lineal-simple.html" "Ir a la sección 7.1"
+```
+
+<figcaption><strong>Figura B.2.</strong> Pruebas sobre proporciones, varianzas, variables categóricas y relación lineal. Cada hoja es un enlace a la sección correspondiente.</figcaption>
+</figure>
+
+Tres precisiones sobre los mapas:
+
+- Para dos muestras independientes la hoja es la prueba de Welch, que la sección 5.3.1 recomienda por omisión; la prueba combinada solo se justifica si hay razones para suponer \\(\sigma\_1 = \sigma\_2\\).
+- Las pruebas de rangos no contrastan la misma hipótesis que las paramétricas que sustituyen. La de Wilcoxon supone simetría alrededor de \\(m\_0\\), y la de Mann-Whitney contrasta la igualdad de las dos distribuciones (tabla B.4).
+- Las pruebas para varianzas de la sección 5.3.2 no son robustas: con poblaciones no normales su nivel real puede alejarse mucho del nominal. La igualdad de varianzas entre grupos se revisa mejor con la prueba de Levene (sección 6.3).
